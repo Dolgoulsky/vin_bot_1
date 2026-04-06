@@ -1,0 +1,20 @@
+from korea_parser import parse_korea_cars
+
+VIN = "KNANC81BBMS042836"
+
+print("="*60)
+print(f"ТЕСТ ПАРСЕРА KOREA-CARS.COM ДЛЯ VIN: {VIN}")
+print("="*60)
+
+result = parse_korea_cars(VIN)
+print("\nРезультат:")
+print(f"  found: {result.get('found')}")
+print(f"  model: {result.get('model')}")
+print(f"  color: {result.get('color')}")
+print(f"  start_date: {result.get('start_date')}")
+print(f"  export_date: {result.get('export_date')}")
+print(f"  mileage: {result.get('mileage')}")
+print(f"  error: {result.get('error')}")
+
+if result.get('error'):
+    print(f"\n❌ Ошибка: {result['error']}")
